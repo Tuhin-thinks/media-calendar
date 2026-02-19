@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Heatmap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Image Count Heatmap</h1>
+            <nav class="page-nav">
+                <a href="/" class="nav-link">Gallery</a>
+                <a href="/heatmap" class="nav-link active">Heatmap</a>
+            </nav>
+        </header>
+
+        <section class="heatmap-panel">
+            <div class="heatmap-toolbar">
+                <button id="prev-month" type="button">Previous</button>
+                <p id="month-label" class="month-label"></p>
+                <button id="next-month" type="button">Next</button>
+            </div>
+            <div class="heatmap-toolbar">
+                <label for="year-from">From Year</label>
+                <select id="year-from"></select>
+                <label for="year-to">To Year</label>
+                <select id="year-to"></select>
+                <button id="apply-year-range" type="button">Apply Year Range</button>
+            </div>
+
+            <p id="heatmap-status" class="status" aria-live="polite"></p>
+            <p id="selection-status" class="selection-status">Select start date and end date from calendar.</p>
+
+            <div class="calendar-grid weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+
+            <div class="legend">
+                <span>Low</span>
+                <span class="legend-box level-1"></span>
+                <span class="legend-box level-2"></span>
+                <span class="legend-box level-3"></span>
+                <span class="legend-box level-4"></span>
+                <span class="legend-box level-5"></span>
+                <span>High</span>
+            </div>
+
+            <div class="heatmap-actions">
+                <button id="clear-selection" type="button">Clear Selection</button>
+                <button id="show-images" type="button" disabled>Show Images</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/heatmap.js') }}" defer></script>
+</body>
+</html>

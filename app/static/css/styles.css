@@ -1,0 +1,249 @@
+:root {
+    --bg: #f7f8fa;
+    --text: #1f2933;
+    --panel: #ffffff;
+    --border: #d8dee6;
+    --accent: #2563eb;
+    --level-1: #e8f2ff;
+    --level-2: #c9e0ff;
+    --level-3: #98c5ff;
+    --level-4: #5ea0ff;
+    --level-5: #2563eb;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    width: min(1100px, 92vw);
+    margin: 2rem auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    margin: 0;
+}
+
+.page-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    background: var(--panel);
+}
+
+.nav-link.active {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem;
+}
+
+.search-form input,
+.search-form button,
+.heatmap-toolbar button,
+.heatmap-actions button {
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.search-form button,
+.heatmap-toolbar button,
+.heatmap-actions button,
+#show-images {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.status {
+    min-height: 1.5rem;
+    margin: 0.9rem 0;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.8rem;
+}
+
+.image-card {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.image-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-card figcaption {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.85rem;
+}
+
+.scroll-sentinel {
+    height: 1px;
+}
+
+.heatmap-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.heatmap-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.month-label,
+.selection-status {
+    margin: 0.65rem 0;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.weekdays {
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    color: #4b5563;
+}
+
+.day-cell,
+.calendar-spacer {
+    min-height: 40px;
+}
+
+.day-cell {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #0f172a;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.day-cell.level-0 {
+    background: #f3f4f6;
+}
+
+.day-cell.level-1,
+.legend-box.level-1 {
+    background: var(--level-1);
+}
+
+.day-cell.level-2,
+.legend-box.level-2 {
+    background: var(--level-2);
+}
+
+.day-cell.level-3,
+.legend-box.level-3 {
+    background: var(--level-3);
+}
+
+.day-cell.level-4,
+.legend-box.level-4 {
+    background: var(--level-4);
+}
+
+.day-cell.level-5,
+.legend-box.level-5 {
+    background: var(--level-5);
+    color: #fff;
+}
+
+.day-cell.selected-range {
+    outline: 2px solid #111827;
+    outline-offset: 1px;
+}
+
+.day-cell.disabled-day {
+    opacity: 0.35;
+}
+
+.legend {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    margin-top: 0.9rem;
+}
+
+.legend-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+.heatmap-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.65rem;
+}
+
+#clear-selection {
+    background: #6b7280;
+}
+
+@media (max-width: 640px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .image-card img {
+        height: 180px;
+    }
+
+    .day-cell,
+    .calendar-spacer {
+        min-height: 34px;
+    }
+}
