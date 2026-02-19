@@ -1,4 +1,4 @@
-# Python Image Search App
+# Media Calendar - Image Search Application
 
 This project is a web-based application that allows users to search and load images within a user-selected date range. The application implements lazy loading of images as the user scrolls down the page, enhancing the user experience by loading images only when they are needed.
 
@@ -11,7 +11,7 @@ This project is a web-based application that allows users to search and load ima
 ## Project Structure
 
 ```
-python-image-search-app
+media-calendar
 ├── app
 │   ├── __init__.py
 │   ├── main.py
